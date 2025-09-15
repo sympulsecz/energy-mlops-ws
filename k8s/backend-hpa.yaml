@@ -17,4 +17,11 @@ spec:
         target:
           type: Utilization
           averageUtilization: 60
+    - type: Pods
+      pods:
+        metric:
+          name: http_requests_per_second
+        target:
+          type: AverageValue
+          averageValue: "512"
 

@@ -65,10 +65,13 @@ This guide is the hands-on path for participants to build, deploy, and scale a r
 - Install and patch metrics-server (for HPA on kind):
   - `kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml`
   - Add insecure TLS flag for local kubelets (kind clusters):
-    - `kubectl -n kube-system patch deploy metrics-server --type='json' -p='[{"op":"add","path":"/spec/template/spec/containers/0/args/-","value":"--kubelet-insecure-tls"}]'`
+    - **Mac/Linux (bash):**
+      - `kubectl -n kube-system patch deploy metrics-server --type='json' -p='[{"op":"add","path":"/spec/template/spec/containers/0/args/-","value":"--kubelet-insecure-tls"}]'`
+    - **Windows (PowerShell):**
+      - `kubectl -n kube-system patch deploy metrics-server --type='json' -p='[{\"op\":\"add\",\"path\":\"/spec/template/spec/containers/0/args/-\",\"value\":\"--kubelet-insecure-tls\"}]'`
   - Rollout and verify availability:
     - `kubectl -n kube-system rollout status deploy/metrics-server`
-    - `kubectl get apiservices | grep metrics`
+    - `kubectl get apiservices | grep metrics` (Mac/Linux) or `kubectl get apiservices | Select-String metrics` (Windows)
     - Now `kubectl top nodes` and `kubectl top pods -A` should work
 - Build images on your host:
   - `docker build -f docker/Dockerfile.backend -t anomaly-backend:latest .`
